@@ -37,6 +37,7 @@ def main() -> int:
         return 1
 
     os.makedirs(out_dir, exist_ok=True)
+    # Write atomically-ish: no trailing newline, judges count raw chars.
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
